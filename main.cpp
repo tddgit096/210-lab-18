@@ -17,7 +17,22 @@ struct Node{
 
 void promptMode();
 void promptData(Node*);
-void output();
+void output(Node*);
+
+void output(Node* head){
+    if(head){
+        cout<<"List is empty.\n";
+        return;
+    }
+    cout<<"Outputting all reviews: ";
+    int count=1;
+    Node *nodePtr = head;
+    while(nodePtr){
+        cout<<"Review #"<<count<<"\t"<<nodePtr->rating<<":\t"<<nodePtr->comment<<endl;
+        count++;
+    }
+
+}
 
 void promptData(Node* head){
     float rating;
@@ -32,7 +47,8 @@ void promptData(Node* head){
         if(rating>5)
             rating=5;
         cout<<"Enter review comments: ";
-        cin>>comment;
+        cin.ignore();
+        getline(cin, comment);
 //check mode here:
         Node * N = new Node(rating,comment);
         if(addToHeadMode){
@@ -59,6 +75,7 @@ int main(){
     promptMode();
     Node * head;
     promptData(head);
+    output(head);
     return 0;
 }
 
