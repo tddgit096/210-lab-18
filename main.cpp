@@ -10,16 +10,20 @@ struct Node{
     float rating;
     string comment;
     Node* next;
+//constructors
+    Node(){}
+    Node(float rating,string comment){this->rating=rating;this->comment=comment;}
 };
 
 void promptMode();
-void promptData();
+void promptData(Node*);
 void output();
 
-void promptData(){
+void promptData(Node* head){
     float rating;
     string comment;
     char yesno;
+    Node* nodePtr=head; 
     while(true){
         cout<<"Enter review rating 0-5: ";
         cin>> rating;
@@ -29,6 +33,16 @@ void promptData(){
             rating=5;
         cout<<"Enter review comments: ";
         cin>>comment;
+
+//check mode here:
+        if(addToHeadMode){
+            Node * N = new Node(rating,comment);
+            N->next=head->next;
+            head = N;
+        }
+        else{
+            
+        }
         cout<<"Enter another review? Y/N: ";
         cin>>yesno;
         if(tolower(yesno) == 'y')
