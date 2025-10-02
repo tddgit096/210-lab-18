@@ -20,7 +20,7 @@ void promptData(Node*);
 void output(Node*);
 
 void output(Node* head){
-    if(head){
+    if(!head){
         cout<<"List is empty.\n";
         return;
     }
@@ -29,6 +29,7 @@ void output(Node* head){
     Node *nodePtr = head;
     while(nodePtr){
         cout<<"Review #"<<count<<"\t"<<nodePtr->rating<<":\t"<<nodePtr->comment<<endl;
+        nodePtr=nodePtr->next;
         count++;
     }
 
@@ -51,15 +52,15 @@ void promptData(Node* head){
         getline(cin, comment);
 //check mode here:
         Node * N = new Node(rating,comment);
+        if(!head){
+            head=N;
+            nodePtr=N;
+        }
         if(addToHeadMode){
             N->next=head->next;
             head = N;
         }
         else{
-            if(!head){
-                head=N;
-                nodePtr=N;
-            }
             nodePtr->next = N;
             nodePtr=nodePtr->next;
         }
