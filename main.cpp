@@ -3,10 +3,11 @@
 #include <iostream>
 using namespace std;
 
+//global variable
 bool addToHeadMode = true;
 
 struct Node{
-    int rating;
+    float rating;
     string comment;
     Node* next;
 };
@@ -14,6 +15,16 @@ struct Node{
 void promptMode();
 void promptData();
 void output();
+
+void promptData(){
+    cout<<"Enter review rating 0-5: "
+}
+
+int main(){
+    promptMode();
+
+    return 0;
+}
 
 void promptMode(){
     int entry;
@@ -33,10 +44,4 @@ void promptMode(){
         addToHeadMode=true;
     else
         addToHeadMode=false;
-}
-
-int main(){
-    promptMode();
-
-    return 0;
 }
