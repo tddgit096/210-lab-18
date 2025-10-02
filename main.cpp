@@ -12,7 +12,7 @@ struct Node{
     Node* next;
 //constructors
     Node(){}
-    Node(float rating,string comment){this->rating=rating;this->comment=comment;}
+    Node(float rating,string comment){this->rating=rating;this->comment=comment;next=nullptr;}
 };
 
 void promptMode();
@@ -33,15 +33,19 @@ void promptData(Node* head){
             rating=5;
         cout<<"Enter review comments: ";
         cin>>comment;
-
 //check mode here:
+        Node * N = new Node(rating,comment);
         if(addToHeadMode){
-            Node * N = new Node(rating,comment);
             N->next=head->next;
             head = N;
         }
         else{
-            
+            if(!head){
+                head=N;
+                nodePtr=N;
+            }
+            nodePtr->next = N;
+            nodePtr=nodePtr->next;
         }
         cout<<"Enter another review? Y/N: ";
         cin>>yesno;
@@ -53,23 +57,21 @@ void promptData(Node* head){
 
 int main(){
     promptMode();
-
+    Node * head;
+    promptData(head);
     return 0;
 }
 
 void promptMode(){
     int entry;
     cout<<"Which linked list method should we use?"<<endl;
-    cout<<"\t[1] New nodes are added at the head of the linked list.";
-    cout<<"\t[12] New nodes are added at the tail of the linked list.";
+    cout<<"\t[1] New nodes are added at the head of the linked list.\n";
+    cout<<"\t[2] New nodes are added at the tail of the linked list.\n";
     cout<<"Choice:\t";
-    while(!entry){
+    cin>>entry;
+    while(entry!=1 && entry!=2){
+        cout<<"Invalid choice. Enter 1 or 2: ";
         cin>>entry;
-        if(entry!=1 || entry!=2){
-            cout<<"Invalid choice. Enter 1 or 2.";
-            entry=NULL;
-        }
-        break;
     }
     if(entry==1)
         addToHeadMode=true;
