@@ -1,5 +1,7 @@
 //COMSC 210 | Lab 18| Toma Dimov
 
+//todo: calculate average, test both input methods, clean up code
+
 #include <iostream>
 using namespace std;
 
@@ -16,70 +18,16 @@ struct Node{
 };
 
 void promptMode();
-void promptData(Node*);
+Node * promptData();
 void output(Node*);
-
-void output(Node* head){
-    if(!head){
-        cout<<"List is empty.\n";
-        return;
-    }
-    cout<<"Outputting all reviews: ";
-    int count=1;
-    Node *nodePtr = head;
-    while(nodePtr){
-        cout<<"Review #"<<count<<"\t"<<nodePtr->rating<<":\t"<<nodePtr->comment<<endl;
-        nodePtr=nodePtr->next;
-        count++;
-    }
-
-}
-
-void promptData(Node* head){
-    float rating;
-    string comment;
-    char yesno;
-    Node* nodePtr=head; 
-    while(true){
-        cout<<"Enter review rating 0-5: ";
-        cin>> rating;
-        if(rating<0)
-            rating=0;
-        if(rating>5)
-            rating=5;
-        cout<<"Enter review comments: ";
-        cin.ignore();
-        getline(cin, comment);
-//check mode here:
-        Node * N = new Node(rating,comment);
-        if(!head){
-            head=N;
-            nodePtr=N;
-        }
-        if(addToHeadMode){
-            N->next=head->next;
-            head = N;
-        }
-        else{
-            nodePtr->next = N;
-            nodePtr=nodePtr->next;
-        }
-        cout<<"Enter another review? Y/N: ";
-        cin>>yesno;
-        if(tolower(yesno) == 'y')
-            continue;
-        break;
-    }
-}
 
 int main(){
     promptMode();
-    Node * head;
-    promptData(head);
+    Node * head = promptData();
     output(head);
     return 0;
 }
-
+//prompts user on which mode to use: Append to head or append to tail
 void promptMode(){
     int entry;
     cout<<"Which linked list method should we use?"<<endl;
@@ -95,4 +43,59 @@ void promptMode(){
         addToHeadMode=true;
     else
         addToHeadMode=false;
+}
+//prompts user to enter ratings / comments
+Node * promptData(){
+    float rating;
+    string comment;
+    char yesno;
+    Node* head = nullptr;
+    Node* nodePtr=head;
+    while(true){
+        cout<<"Enter review rating 0-5: ";
+        cin>> rating;
+        if(rating<0)
+            rating=0;
+        if(rating>5)
+            rating=5;
+        cout<<"Enter review comments: ";
+        cin.ignore();
+        getline(cin, comment);
+//check mode here:
+        Node * N = new Node(rating,comment);
+        if(!head){
+            head=N;
+            N->next=nullptr;
+            nodePtr=N;
+        }
+        else if(addToHeadMode){
+            N->next = head;
+            head=N;
+        }
+        else{
+            nodePtr->next = N;
+            nodePtr=nodePtr->next;
+        }
+        cout<<"Enter another review? Y/N: ";
+        cin>>yesno;
+        if(tolower(yesno) == 'y')
+            continue;    
+        return head;
+    }
+}
+//Outputs data in order
+void output(Node* head){
+    if(!head){
+        cout<<"List is empty.\n";
+        return;
+    }
+    cout<<"Outputting all reviews: \n";
+    int count=1;
+    Node *nodePtr = head;
+    while(nodePtr){
+        cout<<"Review #"<<count<<": "<<nodePtr->rating<<" :   \""<<nodePtr->comment<<"\"\n";
+        nodePtr=nodePtr->next;
+        count++;
+    }
+    cout<<endl;
 }
