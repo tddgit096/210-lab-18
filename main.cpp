@@ -1,7 +1,5 @@
 //COMSC 210 | Lab 18| Toma Dimov
 
-//todo: calculate average, test both input methods, clean up code
-
 #include <iostream>
 using namespace std;
 
@@ -16,10 +14,11 @@ struct Node{
     Node(){}
     Node(float rating,string comment){this->rating=rating;this->comment=comment;next=nullptr;}
 };
-
+//prototype functions
 void promptMode();
 Node * promptData();
 void output(Node*);
+
 
 int main(){
     promptMode();
@@ -27,6 +26,7 @@ int main(){
     output(head);
     return 0;
 }
+
 //prompts user on which mode to use: Append to head or append to tail
 void promptMode(){
     int entry;
@@ -83,19 +83,22 @@ Node * promptData(){
         return head;
     }
 }
-//Outputs data in order
+//Outputs data in order and outputs the average of ratings.
 void output(Node* head){
     if(!head){
         cout<<"List is empty.\n";
         return;
     }
     cout<<"Outputting all reviews: \n";
-    int count=1;
+    int count = 1;
+    float sum = 0;
     Node *nodePtr = head;
     while(nodePtr){
         cout<<"Review #"<<count<<": "<<nodePtr->rating<<" :   \""<<nodePtr->comment<<"\"\n";
+        sum+=nodePtr->rating;
         nodePtr=nodePtr->next;
         count++;
     }
+    cout<<"Average: "<<  sum/(count-1); 
     cout<<endl;
 }
